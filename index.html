@@ -25,6 +25,7 @@
         <form id="signInForm" class="auth-form">
           <label class="field">Email address<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
           <label class="field">Password<input name="password" type="password" required maxlength="72" autocomplete="current-password" placeholder="Your password"></label>
+          <label class="auth-remember"><input name="rememberMe" type="checkbox"><span>Remember me <small>Keep me signed in for 30 days</small></span></label>
           <button class="button button-primary auth-submit" type="submit">Sign in <span>→</span></button>
         </form>
         <form id="signUpForm" class="auth-form" hidden>
@@ -267,7 +268,7 @@
           <div class="trade-id-line"><label class="field">Trade ID<input name="tradeId" readonly></label><label class="field">Trade date<input name="date" type="date" required></label></div>
           <fieldset class="form-block"><legend><span>01</span> Context</legend><div class="form-grid">
             <label class="field">Account mode<select name="mode" required><option>Backtest</option><option>Demo</option><option>Eval</option><option>Funded</option></select></label>
-            <label class="field">Account name <span class="optional">(optional)</span><input name="account" maxlength="40" placeholder="e.g. 50k Evaluation"></label>
+            <label class="field">Account name <span class="optional">(optional)</span><input name="account" maxlength="40" placeholder="e.g. Account 1"></label>
             <label class="field">Instrument<input name="symbol" required maxlength="20" placeholder="e.g. EURUSD, NQ, XAUUSD"></label>
             <label class="field">Session<select name="session"><option value="">Select session</option><option>Asia</option><option>London</option><option>New York</option><option>London / New York overlap</option><option>Other</option></select></label>
             <fieldset class="field side-field"><legend>Direction</legend><div class="segmented"><label><input type="radio" name="side" value="Long" checked><span>↗ Long</span></label><label><input type="radio" name="side" value="Short"><span>↘ Short</span></label></div></fieldset>

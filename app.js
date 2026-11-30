@@ -1254,7 +1254,11 @@
     try {
       const response = await apiRequest("/auth/login", {
         method: "POST",
-        body: { email: form.elements.email.value, password: form.elements.password.value }
+        body: {
+          email: form.elements.email.value,
+          password: form.elements.password.value,
+          rememberMe: form.elements.rememberMe.checked
+        }
       });
       await enterWorkspace(response.user);
     } catch (error) {

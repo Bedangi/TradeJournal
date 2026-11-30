@@ -10,6 +10,8 @@ EdgeVault is a static trading journal with an Express API, MongoDB-backed accoun
 
 The local Express server serves the frontend and API together. Journal data is stored as a JSON document per user in MongoDB; the required database and indexes are created when the API initializes. Keep `.env` private and never commit it.
 
+On sign-in, select **Remember me** to keep the secure session active for 30 days across browser restarts. Without it, the session ends when the browser session closes. The app stores the session in an HttpOnly cookie; it does not save your password in the browser.
+
 ## Deploy to Netlify
 
 1. Push the project to a Git provider and import it as a site in Netlify.

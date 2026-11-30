@@ -150,6 +150,10 @@ h1,h2,p { margin-top: 0; } h1 { margin-bottom: 7px; font: 600 32px "Segoe UI",Ar
 .auth-tab { min-height: 33px; border: 0; border-radius: 4px; background: transparent; color: #8794a3; font-size: 11px; }
 .auth-tab.active { background: #1a332e; color: #72e1bb; font-weight: 600; }
 .auth-form { display: grid; gap: 14px; }
+.auth-remember { display: flex; align-items: center; gap: 9px; color: #aeb9c4; font-size: 11px; cursor: pointer; }
+.auth-remember input { width: 14px; height: 14px; margin: 0; accent-color: var(--mint); }
+.auth-remember span { display: flex; align-items: baseline; gap: 6px; }
+.auth-remember small { color: #718091; font-size: 9px; }
 .auth-submit { width: 100%; min-height: 41px; margin-top: 3px; }
 .auth-submit span { font-size: 15px; }
 .auth-submit:disabled { cursor: wait; opacity: .65; }

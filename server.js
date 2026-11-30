@@ -23,6 +23,8 @@ const cookieSameSite = (process.env.COOKIE_SAME_SITE || "lax").toLowerCase();
 const allowedOrigins = new Set((process.env.FRONTEND_ORIGINS || "http://localhost:8000,http://127.0.0.1:8000")
   .split(",").map(origin => origin.trim()).filter(Boolean));
 const SESSION_COOKIE = "edgevault.sid";
+const SESSION_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+const REMEMBER_ME_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
 const MAX_JOURNAL_BYTES = 4 * 1024 * 1024;
 const frontendFiles = new Set(["index.html", "styles.css", "app.js", "api-config.js"]);
 let mongoClientPromise;
@@ -88,11 +90,12 @@ function publicUser(user) {
   return { id: user._id.toString(), email: user.email };
 }
 
-function establishSession(req, user) {
+function establishSession(req, user, maxAge = SESSION_MAX_AGE) {
   return new Promise((resolve, reject) => {
     req.session.regenerate(error => {
       if (error) return reject(error);
       req.session.userId = user._id.toString();
+      req.session.cookie.maxAge = maxAge;
       req.session.save(saveError => saveError ? reject(saveError) : resolve());
     });
   });
@@ -157,7 +160,7 @@ function createSessionMiddleware(client) {
       clientPromise: Promise.resolve(client),
       dbName: databaseName,
       collectionName: "sessions",
-      ttl: 7 * 24 * 60 * 60,
+      ttl: REMEMBER_ME_MAX_AGE / 1000,
       autoRemove: "disabled"
     });
     sessionMiddleware = session({
@@ -269,7 +272,7 @@ function registerRoutes() {
     if (!user || !(await bcrypt.compare(credentials.password, user.passwordHash))) {
       return res.status(401).json({ error: "Email or password is incorrect." });
     }
-    await establishSession(req, user);
+    await establishSession(req, user, req.body?.rememberMe === true ? REMEMBER_ME_MAX_AGE : null);
     res.json({ user: publicUser(user) });
   }));
 
